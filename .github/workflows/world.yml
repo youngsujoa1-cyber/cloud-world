@@ -34,4 +34,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
+      # 아티팩트 인덱싱 지연으로 deploy-pages가 "Found 0 artifact(s)"로 실패하는 것을 방지
+      - name: Wait for Pages artifact to be indexed
+        run: sleep 10
       - uses: actions/deploy-pages@v4
